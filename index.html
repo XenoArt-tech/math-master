@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100d1b">
+    <title>Math Master</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="game">
+
+    <header class="header">
+        <h1>MATH MASTER</h1>
+        <p>Think Fast. Score High.</p>
+    </header>
+
+    <section class="wallet">
+        <div>
+            <h2>My Wallet</h2>
+            <p><span id="coins">0</span> 🪙 Coins</p>
+        </div>
+        <div class="best-box">
+            <span>Personal Best</span>
+            <strong id="best">0</strong>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div>Score <strong id="score">0</strong></div>
+        <div>Time <strong><span id="time">60</span>s</strong></div>
+    </section>
+
+    <section class="game-area">
+        <h2 id="question">Ready?</h2>
+
+        <div id="answers" class="answers"></div>
+
+        <p id="message">Press Start to play!</p>
+
+        <button id="start" class="primary-btn">START GAME</button>
+    </section>
+
+    <section class="powerups">
+        <h2>Power-Ups</h2>
+        <div class="powerup-row">
+            <button id="addTime">+10 Seconds</button>
+            <button id="skip">Skip Question</button>
+        </div>
+        <p class="small-text">
+            Time packs: <span id="timePacks">0</span>
+            · Skip packs: <span id="skipPacks">0</span>
+        </p>
+    </section>
+
+    <section class="daily">
+        <h2>Daily Challenge</h2>
+        <p>Answer 10 questions in 120 seconds.</p>
+        <p id="dailyStatus" class="small-text">Your daily challenge is ready.</p>
+        <button id="dailyBtn" class="daily-btn">
+            START DAILY CHALLENGE
+        </button>
+    </section>
+
+    <section class="shop">
+        <h2>Math Master Shop</h2>
+        <p class="shop-intro">Use your coins to unlock items.</p>
+
+        <h3>Themes</h3>
+        <button id="oceanTheme" class="shop-item">Ocean Theme · 150 coins</button>
+        <button id="crimsonTheme" class="shop-item">Crimson Theme · 200 coins</button>
+        <button id="goldTheme" class="shop-item">Gold Theme · 350 coins</button>
+
+        <h3>Answer Effects</h3>
+        <button id="purpleEffect" class="shop-item">Purple Glow · 120 coins</button>
+        <button id="goldEffect" class="shop-item">Golden Answers · 180 coins</button>
+        <button id="iceEffect" class="shop-item">Ice Effect · 180 coins</button>
+
+        <h3>Profile Badges</h3>
+        <button id="brainBadge" class="shop-item">Brain Master · 250 coins</button>
+        <button id="legendBadge" class="shop-item">Math Legend · 500 coins</button>
+
+        <h3>Power-Up Packs</h3>
+        <button id="timePack" class="shop-item">+10 Seconds Pack · 50 coins</button>
+        <button id="skipPack" class="shop-item">Skip Question Pack · 40 coins</button>
+
+        <p id="equippedBadge" class="small-text">Badge: None equipped</p>
+    </section>
+
+    <section class="sharing">
+        <h2>Challenge a Friend</h2>
+        <p>Share your latest score.</p>
+        <button id="shareScore" class="share-btn">SHARE SCORE</button>
+    </section>
+
+    <footer>
+        <p>Math Master · Keep improving!</p>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
