@@ -1,0 +1,84 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #100d1b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.game {
+  width: 90%;
+  max-width: 420px;
+  padding: 25px;
+  text-align: center;
+  background: #1c1730;
+  border-radius: 18px;
+}
+
+h1 {
+  color: #a78bfa;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin: 25px 0;
+  padding: 15px;
+  background: #302647;
+  border-radius: 10px;
+}
+
+#question {
+  margin: 30px 0;
+  font-size: 35px;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+button {
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #713ee5;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.powerups {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.powerups button {
+  flex: 1;
+  background: #39304e;
+  font-size: 13px;
+}
+
+#start {
+  width: 100%;
+  margin-top: 15px;
+  background: #a044e8;
+}
+
+#message {
+  color: #c4b5fd;
+}
