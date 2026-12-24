@@ -1,0 +1,308 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #100d1b;
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 18px 12px 35px;
+}
+
+.game {
+    width: 100%;
+    max-width: 620px;
+    margin: auto;
+}
+
+.header {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.header h1 {
+    font-size: 34px;
+    letter-spacing: 2px;
+    color: #b99aff;
+}
+
+.header p {
+    color: #aaa0c4;
+    margin-top: 9px;
+}
+
+section {
+    background: #1c1730;
+    border: 1px solid #35294f;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+h2 {
+    color: #c4a7ff;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: #d4baff;
+    font-size: 16px;
+    margin: 22px 0 10px;
+}
+
+p {
+    line-height: 1.5;
+}
+
+.wallet {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #261c40;
+}
+
+.wallet p {
+    color: #ffd66b;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.best-box {
+    text-align: center;
+    background: #352653;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.best-box span {
+    display: block;
+    font-size: 11px;
+    color: #c4b5df;
+}
+
+.best-box strong {
+    display: block;
+    font-size: 24px;
+    color: #ffffff;
+    margin-top: 5px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.stats div {
+    color: #bba6ed;
+    font-size: 16px;
+}
+
+.stats strong {
+    display: block;
+    color: white;
+    font-size: 25px;
+    margin-top: 8px;
+}
+
+.game-area {
+    text-align: center;
+    padding: 25px 18px;
+}
+
+#question {
+    font-size: 30px;
+    color: white;
+    margin: 15px 0 24px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 12px;
+    background: #7047b9;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:hover {
+    filter: brightness(1.15);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.answers button {
+    min-height: 58px;
+    background: #35294f;
+    border: 1px solid #59427d;
+    font-size: 20px;
+}
+
+.answers button:hover {
+    background: #62418c;
+}
+
+#message {
+    color: #e4caff;
+    min-height: 25px;
+    margin: 20px 0;
+}
+
+.primary-btn {
+    background: #8b5cf6;
+    width: 100%;
+    max-width: 260px;
+}
+
+.powerup-row {
+    display: flex;
+    gap: 10px;
+}
+
+.powerup-row button {
+    flex: 1;
+    background: #49316e;
+}
+
+.small-text {
+    color: #a99dbd;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.daily {
+    border-color: #7546a8;
+}
+
+.daily-btn {
+    width: 100%;
+    margin-top: 14px;
+    background: #914bd1;
+}
+
+.shop-intro {
+    color: #aaa0c4;
+    text-align: center;
+}
+
+.shop-item {
+    width: 100%;
+    display: block;
+    text-align: left;
+    margin: 8px 0;
+    background: #302442;
+    border: 1px solid #4b3768;
+}
+
+.shop-item.owned {
+    background: #254c3b;
+    border-color: #398b62;
+}
+
+.sharing {
+    text-align: center;
+}
+
+.share-btn {
+    background: #a13c91;
+    width: 100%;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    color: #796d8d;
+    font-size: 12px;
+    padding: 15px;
+}
+
+/* Shop themes */
+
+body.ocean {
+    background: #082b40;
+}
+
+body.ocean section {
+    background: #123b52;
+    border-color: #28617b;
+}
+
+body.crimson {
+    background: #350d20;
+}
+
+body.crimson section {
+    background: #50182c;
+    border-color: #87334e;
+}
+
+body.gold {
+    background: #33250a;
+}
+
+body.gold section {
+    background: #493714;
+    border-color: #80632b;
+}
+
+/* Answer effects */
+
+body.purple-effect .answers button {
+    box-shadow: 0 0 12px #a855f7;
+}
+
+body.gold-effect .answers button {
+    box-shadow: 0 0 12px #facc15;
+}
+
+body.ice-effect .answers button {
+    box-shadow: 0 0 12px #38bdf8;
+}
+
+@media (max-width: 420px) {
+    body {
+        padding: 10px 8px 25px;
+    }
+
+    .header h1 {
+        font-size: 29px;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    .wallet {
+        align-items: flex-start;
+    }
+
+    .powerup-row {
+        flex-direction: column;
+    }
+
+    #question {
+        font-size: 26px;
+    }
+}
