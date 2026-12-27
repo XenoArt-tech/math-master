@@ -7,7 +7,7 @@
 body {
     font-family: Arial, Helvetica, sans-serif;
     background: #100d1b;
-    color: #ffffff;
+    color: #fff;
     min-height: 100vh;
     padding: 18px 12px 35px;
 }
@@ -32,6 +32,17 @@ body {
 .header p {
     color: #aaa0c4;
     margin-top: 9px;
+}
+
+.version {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #352653;
+    color: #c4a7ff;
+    font-size: 11px;
+    font-weight: bold;
 }
 
 section {
@@ -88,7 +99,6 @@ p {
 .best-box strong {
     display: block;
     font-size: 24px;
-    color: #ffffff;
     margin-top: 5px;
 }
 
@@ -115,10 +125,45 @@ p {
     padding: 25px 18px;
 }
 
+.mode-select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 9px;
+    background: #302442;
+    color: white;
+    border: 1px solid #604782;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.master-btn {
+    width: 100%;
+    background: linear-gradient(120deg, #9b4dff, #6236bc);
+    padding: 15px;
+    margin-bottom: 20px;
+    font-size: 17px;
+}
+
+.master-btn small {
+    display: block;
+    font-size: 11px;
+    font-weight: normal;
+    margin-top: 5px;
+    color: #eadcff;
+}
+
+.game-divider {
+    color: #8e7da8;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 10px 0;
+}
+
 #question {
     font-size: 30px;
     color: white;
-    margin: 15px 0 24px;
+    margin: 20px 0 24px;
+    overflow-wrap: anywhere;
 }
 
 .answers {
@@ -136,11 +181,11 @@ button {
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
+    transition: background .2s, transform .2s;
 }
 
 button:active {
-    transform: scale(0.97);
+    transform: scale(.97);
 }
 
 button:hover {
@@ -148,7 +193,7 @@ button:hover {
 }
 
 button:disabled {
-    opacity: 0.45;
+    opacity: .45;
     cursor: not-allowed;
     transform: none;
 }
@@ -158,6 +203,7 @@ button:disabled {
     background: #35294f;
     border: 1px solid #59427d;
     font-size: 20px;
+    overflow-wrap: anywhere;
 }
 
 .answers button:hover {
@@ -238,7 +284,7 @@ footer {
     padding: 15px;
 }
 
-/* Shop themes */
+/* Themes */
 
 body.ocean {
     background: #082b40;
@@ -303,6 +349,10 @@ body.ice-effect .answers button {
     }
 
     #question {
-        font-size: 26px;
+        font-size: 25px;
+    }
+
+    .answers button {
+        font-size: 18px;
     }
 }
