@@ -1,19 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#100d1b">
-    <title>Math Master</title>
+    <title>Math Master 2.0</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <main class="game">
 
     <header class="header">
         <h1>MATH MASTER</h1>
         <p>Think Fast. Score High.</p>
+        <span class="version">VERSION 2.0</span>
     </header>
 
     <section class="wallet">
@@ -28,16 +29,32 @@
     </section>
 
     <section class="stats">
-        <div>Score <strong id="score">0</strong></div>
-        <div>Time <strong><span id="time">60</span>s</strong></div>
+        <div>Score<strong id="score">0</strong></div>
+        <div>Time<strong><span id="time">60</span>s</strong></div>
     </section>
 
     <section class="game-area">
-        <h2 id="question">Ready?</h2>
+        <h2>Choose Your Challenge</h2>
 
+        <select id="gameMode" class="mode-select">
+            <option value="addition">Addition</option>
+            <option value="subtraction">Subtraction</option>
+            <option value="multiplication">Multiplication</option>
+            <option value="division">Division</option>
+            <option value="mixed">Mixed Operations</option>
+        </select>
+
+        <button id="masterStart" class="master-btn">
+            MASTER MODE
+            <small>Multiple equations · BODMAS</small>
+        </button>
+
+        <div class="game-divider">YOUR QUESTION</div>
+
+        <h2 id="question">Ready?</h2>
         <div id="answers" class="answers"></div>
 
-        <p id="message">Press Start to play!</p>
+        <p id="message">Choose a mode and press Start!</p>
 
         <button id="start" class="primary-btn">START GAME</button>
     </section>
@@ -56,8 +73,10 @@
 
     <section class="daily">
         <h2>Daily Challenge</h2>
-        <p>Answer 10 questions in 120 seconds.</p>
-        <p id="dailyStatus" class="small-text">Your daily challenge is ready.</p>
+        <p>Answer 10 multiplication questions in 120 seconds.</p>
+        <p id="dailyStatus" class="small-text">
+            Your daily challenge is ready.
+        </p>
         <button id="dailyBtn" class="daily-btn">
             START DAILY CHALLENGE
         </button>
@@ -99,7 +118,6 @@
     </footer>
 
 </main>
-
 <script src="script.js"></script>
 </body>
 </html>
