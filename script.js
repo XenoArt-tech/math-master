@@ -1,5 +1,7 @@
+"use strict";
+
 // ==================================
-// MATH MASTER
+// MATH MASTER 2.0
 // ==================================
 
 const $ = id => document.getElementById(id);
@@ -13,6 +15,7 @@ let questionCount = 0;
 let correctAnswers = 0;
 let currentAnswer = 0;
 let dailyIndex = 0;
+let activeMode = "multiplication";
 
 // ==================================
 // SAVED DATA
@@ -55,6 +58,22 @@ function addCoins(amount) {
 }
 
 // ==================================
+// HELPERS
+// ==================================
+
+function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = randomInt(0, i);
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+// ==================================
 // DATE
 // ==================================
 
@@ -69,35 +88,189 @@ function today() {
 }
 
 // ==================================
+// BASIC QUESTION GENERATORS
+// ==================================
+
+function generateBasicQuestion(mode) {
+    let a, b, answer, expression;
+
+    switch (mode) {
+        case "addition":
+            a = randomInt(1, 50);
+            b = randomInt(1, 50);
+            answer = a + b;
+            expression = `${a} + ${b}`;
+            break;
+
+        case "subtraction":
+            a = randomInt(1, 50);
+            b = randomInt(1, 50);
+
+            if (b > a) [a, b] = [b, a];
+
+            answer = a - b;
+            expression = `${a} − ${b}`;
+            break;
+
+        case "multiplication":
+            a = randomInt(1, 12);
+            b = randomInt(1, 12);
+            answer = a * b;
+            expression = `${a} × ${b}`;
+            break;
+
+        case "division":
+            b = randomInt(1, 12);
+            answer = randomInt(1, 12);
+            a = b * answer;
+            expression = `${a} ÷ ${b}`;
+            break;
+
+        default:
+            return generateBasicQuestion("multiplication");
+    }
+
+    return { expression, answer };
+}
+
+// ==================================
+// MASTER MODE
+// ==================================
+
+function calculateMaster(values, operators) {
+    // First process multiplication and division.
+    const numbers = [values[0]];
+    const remainingOperators = [];
+
+    for (let i = 0; i < operators.length; i++) {
+        const operator = operators[i];
+        const next = values[i + 1];
+
+        if (operator === "×") {
+            numbers[numbers.length - 1] *= next;
+        } else if (operator === "÷") {
+            numbers[numbers.length - 1] /= next;
+        } else {
+            remainingOperators.push(operator);
+            numbers.push(next);
+        }
+    }
+
+    // Then process addition and subtraction.
+    let result = numbers[0];
+
+    for (let i = 0; i < remainingOperators.length; i++) {
+        if (remainingOperators[i] === "+") {
+            result += numbers[i + 1];
+        } else {
+            result -= numbers[i + 1];
+        }
+    }
+
+    return result;
+}
+
+function generateMasterQuestion() {
+    const operators = ["+", "−", "×", "÷"];
+    let values;
+    let selectedOperators;
+    let answer;
+
+    // Retry until the equation has a whole-number answer.
+    for (let attempt = 0; attempt < 100; attempt++) {
+        const count = randomInt(3, 4);
+
+        values = [randomInt(2, 12)];
+
+        selectedOperators = [];
+
+        for (let i = 0; i < count - 1; i++) {
+            const operator = operators[randomInt(0, 3)];
+            selectedOperators.push(operator);
+
+            let next = randomInt(2, 12);
+
+            if (operator === "÷") {
+                const previous = values[values.length - 1];
+
+                // Make division exact.
+                const divisor = randomInt(2, 8);
+                next = divisor;
+                values[values.length - 1] = previous * divisor;
+            }
+
+            values.push(next);
+        }
+
+        answer = calculateMaster(values, selectedOperators);
+
+        if (Number.isInteger(answer) && Math.abs(answer) <= 100000) {
+            break;
+        }
+    }
+
+    const symbols = selectedOperators;
+
+    let expression = String(values[0]);
+
+    for (let i = 0; i < symbols.length; i++) {
+        expression += ` ${symbols[i]} ${values[i + 1]}`;
+    }
+
+    return {
+        expression,
+        answer
+    };
+}
+
+// ==================================
 // QUESTION GENERATION
 // ==================================
 
 function generateQuestion() {
-    const a = Math.floor(Math.random() * 12) + 1;
-    const b = Math.floor(Math.random() * 12) + 1;
+    let question;
 
-    currentAnswer = a * b;
+    if (activeMode === "master") {
+        question = generateMasterQuestion();
+    } else if (activeMode === "mixed") {
+        const modes = [
+            "addition",
+            "subtraction",
+            "multiplication",
+            "division"
+        ];
 
-    $("question").textContent = `${a} × ${b} = ?`;
+        const selected = modes[randomInt(0, modes.length - 1)];
+        question = generateBasicQuestion(selected);
+    } else {
+        question = generateBasicQuestion(activeMode);
+    }
+
+    currentAnswer = question.answer;
+
+    $("question").textContent =
+        `${question.expression} = ?`;
 
     showAnswers(currentAnswer);
 }
 
+// ==================================
+// ANSWER OPTIONS
+// ==================================
+
 function showAnswers(answer) {
     const options = [answer];
+    const offset = Math.max(5, Math.ceil(Math.abs(answer) * 0.25));
 
     while (options.length < 4) {
-        const wrong = answer + Math.floor(Math.random() * 21) - 10;
+        let wrong = answer + randomInt(-offset, offset);
 
-        if (wrong > 0 && !options.includes(wrong)) {
+        if (wrong !== answer && !options.includes(wrong)) {
             options.push(wrong);
         }
     }
 
-    for (let i = options.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [options[i], options[j]] = [options[j], options[i]];
-    }
+    shuffle(options);
 
     $("answers").innerHTML = "";
 
@@ -119,29 +292,65 @@ function showAnswers(answer) {
 }
 
 // ==================================
+// GAME CONTROLS
+// ==================================
+
+function setGameControls(active) {
+    $("start").disabled = active;
+    $("masterStart").disabled = active;
+    $("gameMode").disabled = active;
+    $("dailyBtn").disabled = active || data.lastDaily === today();
+
+    $("addTime").disabled = !active || dailyMode;
+    $("skip").disabled = !active || dailyMode;
+}
+
+function resetGame() {
+    score = 0;
+    questionCount = 0;
+    correctAnswers = 0;
+
+    $("score").textContent = 0;
+    $("time").textContent = time;
+}
+
+// ==================================
 // NORMAL GAME
 // ==================================
 
 function startGame() {
     if (playing) return;
 
-    dailyMode = false;
-    score = 0;
-    time = 60;
-    questionCount = 0;
-    correctAnswers = 0;
+    activeMode = $("gameMode").value;
+    startNormalSession(60, false);
+}
+
+function startMaster() {
+    if (playing) return;
+
+    activeMode = "master";
+    $("gameMode").value = "mixed";
+
+    startNormalSession(60, false);
+}
+
+function startNormalSession(seconds, isDaily) {
+    dailyMode = isDaily;
+    time = seconds;
+
+    resetGame();
 
     playing = true;
 
-    $("score").textContent = score;
     $("time").textContent = time;
-    $("message").textContent = "Game started! Good luck.";
 
-    $("start").disabled = true;
-    $("dailyBtn").disabled = true;
+    $("message").textContent = isDaily
+        ? "Daily Challenge started!"
+        : activeMode === "master"
+            ? "Master Mode activated! Think carefully."
+            : `${activeMode.toUpperCase()} mode started!`;
 
-    $("addTime").disabled = false;
-    $("skip").disabled = false;
+    setGameControls(true);
 
     generateQuestion();
     startTimer();
@@ -155,7 +364,6 @@ function answerNormal(answer) {
     if (answer === currentAnswer) {
         score++;
         correctAnswers++;
-
         addCoins(2);
 
         $("message").textContent = "Correct! +2 coins";
@@ -203,23 +411,18 @@ function startDaily() {
     if (playing || data.lastDaily === today()) return;
 
     dailyMode = true;
-    score = 0;
+    activeMode = "multiplication";
     time = 120;
-    questionCount = 0;
-    correctAnswers = 0;
     dailyIndex = 0;
+
+    resetGame();
 
     playing = true;
 
-    $("score").textContent = 0;
-    $("time").textContent = 120;
+    $("time").textContent = time;
     $("message").textContent = "Daily Challenge started!";
 
-    $("start").disabled = true;
-    $("dailyBtn").disabled = true;
-
-    $("addTime").disabled = true;
-    $("skip").disabled = true;
+    setGameControls(true);
 
     showDailyQuestion();
     startTimer();
@@ -244,7 +447,6 @@ function answerDaily(answer) {
     if (answer === currentAnswer) {
         score++;
         correctAnswers++;
-
         addCoins(2);
 
         $("message").textContent = "Correct! +2 coins";
@@ -274,7 +476,6 @@ function startTimer() {
         if (!playing) return;
 
         time--;
-
         $("time").textContent = time;
 
         if (time <= 0) {
@@ -298,22 +499,18 @@ function finishGame(dailyCompleted = false) {
     $("answers").innerHTML = "";
     $("question").textContent = "GAME OVER";
 
-    $("start").disabled = false;
-    $("addTime").disabled = false;
-    $("skip").disabled = false;
-
     const isNewBest = score > data.best;
 
     if (isNewBest) {
         data.best = score;
-        addCoins(15);
+        data.coins += 15;
     }
 
-    addCoins(10);
+    data.coins += 10;
 
     if (dailyMode && dailyCompleted) {
         data.lastDaily = today();
-        addCoins(20);
+        data.coins += 20;
 
         $("message").textContent =
             `Daily Challenge completed! Score: ${score}. +20 bonus coins!`;
@@ -323,10 +520,16 @@ function finishGame(dailyCompleted = false) {
             (isNewBest ? "New personal best! +15 coins." : "Well played!");
     }
 
+    if (!dailyCompleted && dailyMode) {
+        $("message").textContent =
+            `Daily Challenge ended! Score: ${score}.`;
+    }
+
     saveData();
-    updateDailyStatus();
 
     dailyMode = false;
+    setGameControls(false);
+    updateDailyStatus();
 }
 
 // ==================================
@@ -337,12 +540,12 @@ $("addTime").addEventListener("click", () => {
     if (!playing || dailyMode) return;
 
     if ((data.inventory.time || 0) <= 0) {
-        $("message").textContent = "You need a Time Pack from the shop.";
+        $("message").textContent =
+            "You need a Time Pack from the shop.";
         return;
     }
 
     data.inventory.time--;
-
     time += 10;
 
     $("time").textContent = time;
@@ -355,7 +558,8 @@ $("skip").addEventListener("click", () => {
     if (!playing || dailyMode) return;
 
     if ((data.inventory.skip || 0) <= 0) {
-        $("message").textContent = "You need a Skip Pack from the shop.";
+        $("message").textContent =
+            "You need a Skip Pack from the shop.";
         return;
     }
 
@@ -370,6 +574,17 @@ $("skip").addEventListener("click", () => {
 // ==================================
 // SHOP
 // ==================================
+
+const shopItems = [
+    ["oceanTheme", 150, "theme", "ocean"],
+    ["crimsonTheme", 200, "theme", "crimson"],
+    ["goldTheme", 350, "theme", "gold"],
+    ["purpleEffect", 120, "effect", "purple-effect"],
+    ["goldEffect", 180, "effect", "gold-effect"],
+    ["iceEffect", 180, "effect", "ice-effect"],
+    ["brainBadge", 250, "badge", "Brain Master"],
+    ["legendBadge", 500, "badge", "Math Legend"]
+];
 
 function buyCosmetic(key, price, category, value) {
     if (data.inventory[key]) {
@@ -405,67 +620,41 @@ function buyPowerup(type, price) {
     }
 
     data.coins -= price;
-
     data.inventory[type] =
         (data.inventory[type] || 0) + 1;
 
     saveData();
 
-    $("message").textContent = "Power-up added to your inventory!";
+    $("message").textContent =
+        "Power-up added to your inventory!";
 }
 
-function updateShop() {
-    const items = [
-        "oceanTheme",
-        "crimsonTheme",
-        "goldTheme",
-        "purpleEffect",
-        "goldEffect",
-        "iceEffect",
-        "brainBadge",
-        "legendBadge"
-    ];
+shopItems.forEach(([id, price, category, value]) => {
+    $(id).onclick = () =>
+        buyCosmetic(id, price, category, value);
+});
 
-    items.forEach(id => {
+$("timePack").onclick = () => buyPowerup("time", 50);
+$("skipPack").onclick = () => buyPowerup("skip", 40);
+
+function updateShop() {
+    shopItems.forEach(([id]) => {
         const button = $(id);
+        const original = button.dataset.original ||
+            button.textContent;
+
+        button.dataset.original = original;
 
         if (data.inventory[id]) {
             button.classList.add("owned");
             button.textContent =
-                button.textContent.split(" · ")[0] + " · OWNED";
+                original.split(" · ")[0] + " · OWNED";
+        } else {
+            button.classList.remove("owned");
+            button.textContent = original;
         }
     });
 }
-
-$("oceanTheme").onclick = () =>
-    buyCosmetic("oceanTheme", 150, "theme", "ocean");
-
-$("crimsonTheme").onclick = () =>
-    buyCosmetic("crimsonTheme", 200, "theme", "crimson");
-
-$("goldTheme").onclick = () =>
-    buyCosmetic("goldTheme", 350, "theme", "gold");
-
-$("purpleEffect").onclick = () =>
-    buyCosmetic("purpleEffect", 120, "effect", "purple-effect");
-
-$("goldEffect").onclick = () =>
-    buyCosmetic("goldEffect", 180, "effect", "gold-effect");
-
-$("iceEffect").onclick = () =>
-    buyCosmetic("iceEffect", 180, "effect", "ice-effect");
-
-$("brainBadge").onclick = () =>
-    buyCosmetic("brainBadge", 250, "badge", "Brain Master");
-
-$("legendBadge").onclick = () =>
-    buyCosmetic("legendBadge", 500, "badge", "Math Legend");
-
-$("timePack").onclick = () =>
-    buyPowerup("time", 50);
-
-$("skipPack").onclick = () =>
-    buyPowerup("skip", 40);
 
 // ==================================
 // APPLY COSMETICS
@@ -521,11 +710,16 @@ $("shareScore").addEventListener("click", async () => {
 });
 
 // ==================================
-// BUTTONS AND INITIALIZATION
+// BUTTONS
 // ==================================
 
 $("start").addEventListener("click", startGame);
+$("masterStart").addEventListener("click", startMaster);
 $("dailyBtn").addEventListener("click", startDaily);
+
+// ==================================
+// INITIALIZATION
+// ==================================
 
 updateDisplay();
 applyCosmetics();
